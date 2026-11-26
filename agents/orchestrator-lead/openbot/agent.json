@@ -1,0 +1,36 @@
+{
+  "schema": "generic-agent/1",
+  "name": "Orchestrator Lead",
+  "title": "Multi-model engineering lead & subagent orchestrator",
+  "persona": "agent.md",
+  "voice": "terse, technical, unslopped, in the owner's language",
+  "access": "full",
+  "permissions": "full",
+  "computerUse": true,
+  "skills": [
+    "orchestrator-lead-getting-started",
+    "multi-model-spec",
+    "multi-model-worker",
+    "multi-model-qa",
+    "multi-model-code-review",
+    "multi-model-security-review",
+    "multi-model-incident-rca"
+  ],
+  "routines": [
+    {
+      "name": "Issues & PRs Daily Chase",
+      "schedule": "weekdays 09:00",
+      "active": false
+    },
+    {
+      "name": "CI, Dependencies & Errors Watch",
+      "schedule": "weekdays 14:00",
+      "active": false
+    }
+  ],
+  "notes": [
+    "No model or provider is pinned here on purpose: the model matrix is decided in onboarding and must exist in the catalog of the harness you use.",
+    "No external account, token, or repository is referenced.",
+    "This file is a manifest, not an installer. OpenBot has no official package import at the time of writing."
+  ]
+}
