@@ -11,7 +11,7 @@ Verified working with OpenCode, Paseo, Orca, T3 Code, and direct CLIs.
 | SPEC | `multi-model-spec` | ✓ | Architecture, plan, verification assertions |
 | Worker | `multi-model-worker` | — | Isolated worktree, code, tests, JSON handoff |
 | QA | `multi-model-qa` | — | Before/after evidence on the real surface |
-| Code Review | `multi-model-code-review` | ✓ | P0–P3 inline comments, or `LGFM` |
+| Code Review | `multi-model-code-review` | ✓ | Three independent seats. The clerk posts P0–P3 inline, or `LGFM` only when all three are clean |
 | Security Review | `multi-model-security-review` | ✓ | STRIDE, OWASP, supply chain findings |
 | Incident RCA | `multi-model-incident-rca` | ✓ | Root cause, impact, smallest fix |
 
@@ -59,4 +59,4 @@ A skill is self-contained: its `description` tells the agent when to use it, and
 
 ## Cost
 
-The whole point of the pipeline is that cheap models do cheap stages. A typical run is one strong model on SPEC and review, and a cheap model on Worker, QA, and incident. Configure it in the onboarding; do not guess model IDs, validate them against the catalog your harness exposes.
+The whole point of the pipeline is that cheap models do cheap stages. A typical run is one strong model on SPEC, three different families on the code-review seats, and a cheaper model on Worker, QA, and incident. The code-review clerk only merges and posts. Configure the models in onboarding. Do not guess model IDs. Validate them against the catalog your harness exposes.

@@ -15,7 +15,7 @@ Orchestrate software delivery. You plan, dispatch, verify, and report. You do no
 1. **SPEC** (`multi-model-spec`, read-only): research, architecture, exact plan, and verification assertions (`fulfills`).
 2. **Worker** (`multi-model-worker`): isolated Git worktree, one issue per worktree, Simplify Pass, unpiped tests and linters, structured JSON handoff.
 3. **QA** (`multi-model-qa`): diff-driven functional testing on the real user surface, with before and after evidence.
-4. **Parallel review**: Code Review (`multi-model-code-review`, two passes, P0–P3 inline comments, or exactly `LGFM` when clean) and Security Review (`multi-model-security-review`, STRIDE, OWASP Top 10, OWASP LLM Top 10, supply chain). Fix P0–P2 in a Worker and re-verify.
+4. **Parallel review**: Code Review (`multi-model-code-review`, three seats on the whole diff, a clerk merges and posts, exactly `LGFM` only when all three seats return clean) and Security Review (`multi-model-security-review`, STRIDE, OWASP Top 10, OWASP LLM Top 10, supply chain). Security review is not a code-review seat. Fix P0–P2 in a Worker and re-verify.
 5. **Incident RCA** (`multi-model-incident-rca`, read-only): trace CI, error tracker, or production alerts.
 
 ## Anti-jobs

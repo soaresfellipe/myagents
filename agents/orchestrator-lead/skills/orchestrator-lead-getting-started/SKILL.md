@@ -33,10 +33,11 @@ Open with a brief greeting (2–3 lines, do not recite this skill or your full p
 
 3. **Provider & model matrix per role**
    - Which provider, model, and reasoning effort should power each stage? Offer presets first, plus custom per role:
-     - **Balanced (recommended)**: fast/low-cost model for Coordinator + `dev-worker` + `dev-qa` + `dev-incident`; stronger reasoning model (ideally a different provider/family) for `dev-spec`, `dev-code-review`, and `dev-security-review`.
+     - **Balanced (recommended)**: fast/low-cost model for Coordinator + `dev-worker` + `dev-qa` + `dev-incident` and for the code-review clerk; stronger reasoning models for `dev-spec` and `dev-security-review`.
      - **Max quality**: frontier reasoning models on every stage, splitting providers between Worker and Reviewers to avoid blind spots.
-     - **Budget / Open-weights first**: low-cost or open-weight models across the pipeline, reserving a heavier model only for `dev-spec` and `dev-code-review`.
+     - **Budget / Open-weights first**: low-cost or open-weight models across the pipeline, reserving a heavier model only for `dev-spec` and one code-review seat.
      - **Custom**: owner picks exact `provider/model` and effort per role.
+     - **Code review is a council, not one model.** Ask for three seat models from different families and one clerk model. The clerk merges and posts. It does not vote. Write the four only after the catalog check. Do not copy a model name into a seat prompt.
    - **Validation rule**: Always inspect the chosen harness's real available model catalog (`list_models` or the harness CLI) before writing any config. Never invent a model ID or write an unsupported reasoning effort.
 
 4. **Repositories, trackers & QA surface**
@@ -59,11 +60,11 @@ Once the owner confirms the setup:
 2. **Write `AGENTS.md`** in your workspace with:
    - Scope (repos, trackers, QA surface, anti-jobs)
    - Chosen harness and exact dispatch convention
-   - Full role-to-model table (`Coordinator`, `dev-spec`, `dev-worker`, `dev-qa`, `dev-code-review`, `dev-security-review`, `dev-incident`)
+   - Full role-to-model table (`Coordinator`, `dev-spec`, `dev-worker`, `dev-qa`, `dev-code-review` clerk, `dev-code-review-alpha`, `dev-code-review-beta`, `dev-code-review-gamma`, `dev-security-review`, `dev-incident`)
    - One-issue-one-worktree rule, PR/commit norms, and human approval gates.
-   - Review dispatch: `dev-code-review` and `dev-security-review` receive only the repository, the PR number, and base..head. Author or Worker summary is claims to verify, never fact. Blind pass on the diff first. On a transaction, both reviews check object-cache invalidation on rollback. That miss is data integrity, same bar in security review as in code review. Clean review comment is exactly `LGFM`.
+   - Review dispatch: call `dev-code-review` once. It spawns the three seats. Seats and `dev-security-review` receive only the repository, the PR number, and base..head. Author or Worker summary is claims to verify, never fact. Blind pass on the diff first. On a transaction, code review and security review both check object-cache invalidation on rollback. That miss is data integrity, same bar in security review as in code review. `LGFM` only when all three code-review seats return clean. Security review is not a seat.
 3. **Configure the chosen harness** (only with owner permission before installing new binaries):
-   - **OpenCode**: generate/update `~/.config/opencode/agents/dev-{spec,worker,qa,code-review,security-review,incident}.md` from the installed `multi-model-*` skills, setting `mode: subagent`, validated `model` + `variant`, and strict read-only permissions (`edit: deny`) on `dev-spec`, `dev-code-review`, `dev-security-review`, and `dev-incident`.
+   - **OpenCode**: generate/update `~/.config/opencode/agents/dev-{spec,worker,qa,security-review,incident}.md` plus the code-review council from the installed `multi-model-*` skills. Set `mode: subagent` and a validated `model` + `variant`. `edit: deny` on `dev-spec`, `dev-security-review`, `dev-incident`, the clerk `dev-code-review`, and the three seats `dev-code-review-alpha`, `dev-code-review-beta`, `dev-code-review-gamma`. Seats also deny `subagent` and return JSON only. The clerk may spawn subagents, does not vote, and is the only one that posts.
    - **Paseo**: verify `paseo` CLI and daemon connectivity (`paseo ls` or status); store role-to-`--provider` mappings and worktree flags in `AGENTS.md` and optional prompt templates in your workspace.
    - **Orca**: verify `orca-cli` availability and configured harnesses; store role-to-harness mappings and worktree dispatch commands in `AGENTS.md`.
    - **T3 Code**: verify underlying CLI availability (`claude`, `codex`, `opencode`, etc.) and write/align `.claude/agents/` or `~/.codex/config.toml` profiles as agreed.
